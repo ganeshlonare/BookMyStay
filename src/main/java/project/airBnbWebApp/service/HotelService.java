@@ -9,4 +9,5 @@ public interface HotelService {
     HotelDto updateHotelById(Long hotelId, HotelDto hotelDto);
     void deleteHotelById(Long hotelId);
     void activateHotel(Long hotelId);
+
 }
