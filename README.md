@@ -52,18 +52,19 @@ This project handles core backend responsibilities: user management, property li
 ## 📂 Project Structure
 
 src/
-├─ main/
-│ ├─ java/
-│ │ ├─ com/bookmystay/
-│ │ │ ├─ controller/
-│ │ │ ├─ service/
-│ │ │ ├─ repository/
-│ │ │ ├─ dto/
-│ │ │ ├─ model/
-│ │ │ ├─ security/
-│ │ │ └─ exception/
-│ └─ resources/
-│ ├─ application.yml
-│ └─ db/
-└─ test/
-└─ (unit / integration tests)
+ ├─ main/
+ │   ├─ java/
+ │   │    ├─ com/bookmystay/
+ │   │    │    ├─ controller/
+ │   │    │    ├─ service/
+ │   │    │    ├─ repository/
+ │   │    │    ├─ dto/
+ │   │    │    ├─ model/
+ │   │    │    ├─ security/
+ │   │    │    └─ exception/
+ │   └─ resources/
+ │        ├─ application.yml
+ │        └─ db/
+ └─ test/
+      └─ (unit / integration tests)
+
