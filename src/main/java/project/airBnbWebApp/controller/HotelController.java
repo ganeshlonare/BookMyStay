@@ -1,24 +1,43 @@
 package project.airBnbWebApp.controller;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import project.airBnbWebApp.dto.HotelDto;
 import project.airBnbWebApp.service.HotelService;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/admin/hotel_manager")
+@RequestMapping(value = "/admin/hotels")
+@Slf4j
 public class HotelController {
 
     private final HotelService hotelService;
 
-    @PostMapping("/create")
-    public HotelDto createHotel(@RequestBody HotelDto hotelDto){
-        return hotelService.createHotel(hotelDto);
+    @PostMapping
+    public ResponseEntity<HotelDto> createNewHotel(@RequestBody HotelDto hotelDto){
+        log.info("Attempting to create a new hotel");
+        HotelDto hotel= hotelService.createNewHotel(hotelDto);
+        return new ResponseEntity<>(hotel, HttpStatus.CREATED);
     }
 
-    @GetMapping("/get/{id}")
-    public HotelDto findHotelById(@PathVariable Long id){
-        return hotelService.findHotelById(id);
+    @GetMapping("/{hotelId}")
+    public ResponseEntity<HotelDto> getHotelById(@PathVariable Long hotelId){
+        HotelDto hotel= hotelService.getHotelById(hotelId);
+        return ResponseEntity.ok(hotel);
+    }
+
+    @PutMapping("/{hotelId}")
+    public ResponseEntity<HotelDto> updateHotelById(@PathVariable Long hotelId, @RequestBody HotelDto hotelDto){
+        HotelDto hotel = hotelService.updateHotelById(hotelId, hotelDto);
+        return ResponseEntity.ok(hotel);
+    }
+
+    @DeleteMapping("/{hotelId}")
+    public ResponseEntity<Void> deleteHotelById(@PathVariable Long hotelId){
+        hotelService.deleteHotelById(hotelId);
+        return ResponseEntity.noContent().build();
     }
 }

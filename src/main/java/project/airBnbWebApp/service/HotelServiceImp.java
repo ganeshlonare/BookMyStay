@@ -9,7 +9,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 import project.airBnbWebApp.dto.HotelDto;
 import project.airBnbWebApp.entity.Hotel;
+import project.airBnbWebApp.exception.ResourceNotFoundException;
 import project.airBnbWebApp.repository.HotelRepository;
+
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -20,19 +23,47 @@ public class HotelServiceImp implements HotelService{
     private final ModelMapper modelMapper;
 
     @Override
-    public HotelDto createHotel(HotelDto hotelDto) {
+    public HotelDto createNewHotel(HotelDto hotelDto) {
         Hotel hotel = modelMapper.map(hotelDto,Hotel.class);
         log.info("Creating Hotel...");
+        hotel.setActive(false);
         hotel = hotelRepository.save(hotel);
         log.info("Created Hotel");
         return modelMapper.map(hotel,HotelDto.class);
     }
 
     @Override
-    public HotelDto findHotelById(Long id) {
+    public HotelDto getHotelById(Long hotelId) {
         log.info("Finding Hotel by ID");
-        Hotel hotel = hotelRepository.findById(id).orElse(null);
-        log.info("done");
+        Hotel hotel = hotelRepository
+                .findById(hotelId)
+                .orElseThrow(()->new ResourceNotFoundException("Hotel not found with id, "+hotelId));
+        log.info("Hotels Listed");
         return modelMapper.map(hotel,HotelDto.class);
+    }
+
+    @Override
+    public HotelDto updateHotelById(Long hotelId, HotelDto hotelDto){
+        log.info("Updating Hotel by ID");
+        Hotel hotel = hotelRepository
+                .findById(hotelId)
+                .orElseThrow(()->new ResourceNotFoundException("Hotel not found with id, "+hotelId));
+
+        modelMapper.map(hotelDto,hotel);
+        hotel.setId(hotelId);
+        hotel = hotelRepository.save(hotel);
+        log.info("Hotel Updated");
+        return modelMapper.map(hotel, HotelDto.class);
+    }
+
+    @Override
+    public Boolean deleteHotelById(Long hotelId){
+        log.info("Deleting the hotel");
+        Boolean isExist= hotelRepository.existsById(hotelId);
+        if(!isExist) throw new ResourceNotFoundException("Hotel not found with id, "+hotelId);
+        hotelRepository.deleteById(hotelId);
+
+        //TODO: delete the future inventoris for this hotel
+        return true;
     }
 }
