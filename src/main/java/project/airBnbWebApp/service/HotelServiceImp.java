@@ -3,16 +3,11 @@ package project.airBnbWebApp.service;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.servlet.resource.NoResourceFoundException;
 import project.airBnbWebApp.dto.HotelDto;
 import project.airBnbWebApp.entity.Hotel;
 import project.airBnbWebApp.exception.ResourceNotFoundException;
 import project.airBnbWebApp.repository.HotelRepository;
-
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -63,7 +58,7 @@ public class HotelServiceImp implements HotelService{
         if(!isExist) throw new ResourceNotFoundException("Hotel not found with id, "+hotelId);
         hotelRepository.deleteById(hotelId);
 
-        //TODO: delete the future inventoris for this hotel
+        //TODO: delete the future inventories for this hotel
         return true;
     }
 }
