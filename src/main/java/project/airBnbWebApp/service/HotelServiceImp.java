@@ -52,13 +52,24 @@ public class HotelServiceImp implements HotelService{
     }
 
     @Override
-    public Boolean deleteHotelById(Long hotelId){
+    public void deleteHotelById(Long hotelId){
         log.info("Deleting the hotel");
         Boolean isExist= hotelRepository.existsById(hotelId);
         if(!isExist) throw new ResourceNotFoundException("Hotel not found with id, "+hotelId);
         hotelRepository.deleteById(hotelId);
 
         //TODO: delete the future inventories for this hotel
-        return true;
+    }
+
+    @Override
+    public void activateHotel(Long hotelId){
+        boolean isExist = hotelRepository.existsById(hotelId);
+        Hotel hotel = hotelRepository
+                .findById(hotelId)
+                .orElseThrow(()->new ResourceNotFoundException("Hotel not found with id, "+hotelId));
+
+        hotel.setActive(true);
+        hotelRepository.save(hotel);
+        //TODO: Create Inventory for all the rooms for this hotel
     }
 }
